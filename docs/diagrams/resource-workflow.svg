@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#52627f"/></marker>
+<style>.title{font:700 36px Arial;fill:#13213f}.sub{font:18px Arial;fill:#60708f}.h{font:700 20px Arial;fill:#172747}.t{font:16px Arial;fill:#52627f}.b{stroke-width:2;rx:18}.l{stroke:#52627f;stroke-width:3;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1600" height="980" fill="#f4f7fc"/>
+<text x="70" y="75" class="title">CUTM Academic Hub — Resource Submission Workflow</text>
+<text x="70" y="112" class="sub">Authenticated contribution, private file upload, moderation and controlled publication</text>
+<!-- top row -->
+<g>
+<rect x="60" y="210" width="270" height="130" class="b" fill="#eaf1ff" stroke="#7fa3df"/><text x="195" y="260" text-anchor="middle" class="h">1. Register / verify</text><text x="195" y="295" text-anchor="middle" class="t">Amazon Cognito email flow</text>
+<rect x="440" y="210" width="270" height="130" class="b" fill="#eaf1ff" stroke="#7fa3df"/><text x="575" y="260" text-anchor="middle" class="h">2. Sign in</text><text x="575" y="295" text-anchor="middle" class="t">Authenticated session / JWT</text>
+<rect x="820" y="210" width="300" height="130" class="b" fill="#eae7ff" stroke="#8067d8"/><text x="970" y="260" text-anchor="middle" class="h">3. Request upload URL</text><text x="970" y="295" text-anchor="middle" class="t">API Gateway → Lambda</text>
+<rect x="1230" y="210" width="300" height="130" class="b" fill="#e7f8e9" stroke="#63b979"/><text x="1380" y="260" text-anchor="middle" class="h">4. Upload PDF</text><text x="1380" y="295" text-anchor="middle" class="t">Browser → private S3 via URL</text>
+<path d="M330 275 H440" class="l"/><path d="M710 275 H820" class="l"/><path d="M1120 275 H1230" class="l"/>
+</g>
+<!-- second row -->
+<g>
+<rect x="1230" y="520" width="300" height="130" class="b" fill="#e7f0ff" stroke="#6c9de7"/><text x="1380" y="570" text-anchor="middle" class="h">5. Save metadata</text><text x="1380" y="605" text-anchor="middle" class="t">Lambda → DynamoDB (PENDING)</text>
+<rect x="820" y="520" width="300" height="130" class="b" fill="#fff0df" stroke="#ed9b4b"/><text x="970" y="570" text-anchor="middle" class="h">6. Admin review</text><text x="970" y="605" text-anchor="middle" class="t">Admin group required</text>
+<path d="M1380 340 V520" class="l"/><path d="M1230 585 H1120" class="l"/>
+</g>
+<!-- decision -->
+<path d="M970 650 V720" class="l"/>
+<polygon points="970,720 1080,790 970,860 860,790" fill="#fff" stroke="#a78be8" stroke-width="2"/>
+<text x="970" y="785" text-anchor="middle" class="h">Decision</text><text x="970" y="812" text-anchor="middle" class="t">Approve / reject</text>
+<rect x="350" y="735" width="300" height="120" class="b" fill="#e7f8e9" stroke="#63b979"/><text x="500" y="785" text-anchor="middle" class="h">APPROVED</text><text x="500" y="820" text-anchor="middle" class="t">Visible in Explore</text>
+<rect x="1290" y="735" width="250" height="120" class="b" fill="#fff0f0" stroke="#e18b8b"/><text x="1415" y="785" text-anchor="middle" class="h">REJECTED</text><text x="1415" y="820" text-anchor="middle" class="t">Not published</text>
+<path d="M860 790 H650" class="l"/><path d="M1080 790 H1290" class="l"/>
+<text x="500" y="900" text-anchor="middle" class="t">7. Download approved PDF</text>
+<text x="500" y="925" text-anchor="middle" class="t">Backend returns time-limited S3 URL</text>
+</svg>
