@@ -1,0 +1,549 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101d3a">
+
+  <title>CUTM Academic Hub</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="CUTM Academic Hub">
+        <span>
+          <b>Academic Hub</b>
+          <small>CUTM · Student Resources</small>
+        </span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <button class="nav-item active" data-view="overview">
+        <span class="ico">▦</span> Overview
+      </button>
+
+      <button class="nav-item" data-view="explore">
+        <span class="ico">⌕</span> Explore resources
+      </button>
+
+      <button class="nav-item" data-view="saved">
+        <span class="ico">♡</span> Saved resources
+        <span class="nav-count" id="savedCount">0</span>
+      </button>
+
+      <button class="nav-item" data-view="submit">
+        <span class="ico">＋</span> Contribute material
+      </button>
+
+      <div class="nav-label admin-label">MANAGE</div>
+
+      <button class="nav-item" data-view="admin">
+        <span class="ico">▤</span> Review submissions
+      </button>
+
+      <div class="sidebar-bottom">
+
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <b>Help your batch learn</b>
+          <p>Share verified study material with your classmates.</p>
+
+          <button data-view="submit">
+            Contribute a resource <span>→</span>
+          </button>
+        </div>
+
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div>
+            <b>Student workspace</b>
+            <small>Authenticated student</small>
+          </div>
+          <span class="status-dot"></span>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">
+          ☰
+        </button>
+
+        <div class="crumb">
+          CUTM <span>/</span>
+          <b id="crumbText">Overview</b>
+        </div>
+
+        <div class="top-actions">
+
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">
+            ◐
+          </button>
+
+          <div class="avatar small-avatar">S</div>
+
+        </div>
+      </header>
+
+      <!-- OVERVIEW PAGE -->
+
+      <section class="page" id="overviewView">
+
+        <div class="hero">
+
+          <div class="hero-copy">
+
+            <div class="eyebrow">
+              <span></span> YOUR CAMPUS RESOURCE SPACE
+            </div>
+
+            <h1>
+              Study smarter.<br>
+              <em>Find it faster.</em>
+            </h1>
+
+            <p>
+              A central place for question banks, previous year papers,
+              notes and academic resources shared by the CUTM student community.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn primary" data-view="explore">
+                Explore resources <span>→</span>
+              </button>
+
+              <button class="btn ghost" data-view="submit">
+                Share a resource
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <span>✦ Student-contributed</span>
+              <span>·</span>
+              <span>Organised by semester & subject</span>
+            </div>
+
+          </div>
+
+          <div class="hero-art">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="art-card paper">
+              <div class="paper-top">
+                <span>ACADEMIC RESOURCE</span>
+                <b>PDF</b>
+              </div>
+
+              <div class="paper-lines">
+                <i></i><i></i><i></i><i></i>
+              </div>
+
+              <div class="paper-foot">
+                Semester notes <span>↗</span>
+              </div>
+            </div>
+
+            <div class="art-card book">
+              <div class="book-icon">▤</div>
+              <b>Question<br>Bank</b>
+              <small>Practice with purpose</small>
+            </div>
+
+            <div class="art-badge">
+              ✦ <b>Learn</b><br>together
+            </div>
+
+          </div>
+        </div>
+
+        <div class="section-head">
+
+          <div>
+            <div class="eyebrow dark">AT A GLANCE</div>
+            <h2>Your academic library</h2>
+            <p>Explore academic resources shared by the student community.</p>
+          </div>
+
+          <button class="text-btn" data-view="explore">
+            View all resources <span>→</span>
+          </button>
+
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-icon blue">▤</div>
+            <div>
+              <small>Total resources</small>
+              <strong id="totalStat">0</strong>
+              <span>Across all categories</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple">▧</div>
+            <div>
+              <small>Question banks</small>
+              <strong id="qbStat">0</strong>
+              <span>Practice questions</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange">▣</div>
+            <div>
+              <small>Previous papers</small>
+              <strong id="pyqStat">0</strong>
+              <span>Past exam papers</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">♡</div>
+            <div>
+              <small>Your saved items</small>
+              <strong id="savedStat">0</strong>
+              <span>Quick access collection</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="section-head compact">
+          <div>
+            <div class="eyebrow dark">PICK UP WHERE YOU LEFT OFF</div>
+            <h2>Recently added</h2>
+          </div>
+        </div>
+
+        <div class="resource-grid" id="recentGrid"></div>
+
+      </section>
+
+      <!-- EXPLORE PAGE -->
+
+      <section class="page hidden" id="exploreView">
+
+        <div class="page-title">
+          <div>
+            <div class="eyebrow dark">RESOURCE LIBRARY</div>
+            <h1>Explore resources</h1>
+            <p>
+              Find learning material by subject, semester, branch
+              or resource type.
+            </p>
+          </div>
+
+          <button class="btn primary" data-view="submit">
+            ＋ Contribute
+          </button>
+        </div>
+
+        <div class="search-panel">
+
+          <div class="searchbox">
+            <span>⌕</span>
+            <input id="searchInput" placeholder="Search subjects, topics or resource titles...">
+            <kbd>⌘ K</kbd>
+          </div>
+
+          <div class="filters">
+
+            <select id="typeFilter">
+              <option value="">All resource types</option>
+              <option>Question Bank</option>
+              <option>Previous Year Paper</option>
+              <option>Notes</option>
+              <option>Lab Manual</option>
+            </select>
+
+            <select id="branchFilter">
+              <option value="">All branches</option>
+              <option>CSE</option>
+              <option>ECE</option>
+              <option>EEE</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+            </select>
+
+            <select id="semesterFilter">
+              <option value="">All semesters</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+
+          </div>
+        </div>
+
+        <div class="results-line">
+          <b id="resultCount">0 resources</b>
+          <span>Approved resources · Sorted by newest</span>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid"></div>
+
+        <div class="empty hidden" id="emptyState">
+          <div>⌕</div>
+          <b>No matching resources</b>
+          <p>Try changing your search or filters.</p>
+          <button class="text-btn" id="clearFilters">
+            Clear all filters
+          </button>
+        </div>
+
+      </section>
+
+      <!-- SAVED RESOURCES PAGE -->
+
+      <section class="page hidden" id="savedView">
+
+        <div class="page-title">
+          <div>
+            <div class="eyebrow dark">YOUR COLLECTION</div>
+            <h1>Saved resources</h1>
+            <p>Keep useful material close at hand.</p>
+          </div>
+        </div>
+
+        <div class="resource-grid" id="savedGrid"></div>
+
+        <div class="empty hidden" id="savedEmpty">
+          <div>♡</div>
+          <b>No saved resources yet</b>
+          <p>Save a resource using the heart icon to find it here.</p>
+          <button class="btn primary" data-view="explore">
+            Explore resources
+          </button>
+        </div>
+
+      </section>
+
+      <!-- CONTRIBUTION PAGE -->
+
+      <section class="page hidden" id="submitView">
+
+        <div class="page-title">
+          <div>
+            <div class="eyebrow dark">COMMUNITY CONTRIBUTIONS</div>
+            <h1>Share a resource</h1>
+            <p>
+              Help other students by contributing useful academic material.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-layout">
+
+          <form class="form-card" id="submitForm">
+
+            <h3>Resource details</h3>
+
+            <p class="muted">
+              Submissions are securely uploaded and sent for administrator review.
+              Approved resources become available in the academic library.
+            </p>
+
+            <label>
+              Resource title
+              <input required name="title" placeholder="e.g. Data Structures Question Bank">
+            </label>
+
+            <div class="form-row">
+
+              <label>
+                Resource type
+                <select required name="type">
+                  <option value="">Select type</option>
+                  <option>Question Bank</option>
+                  <option>Previous Year Paper</option>
+                  <option>Notes</option>
+                  <option>Lab Manual</option>
+                </select>
+              </label>
+
+              <label>
+                Branch
+                <select required name="branch">
+                  <option value="">Select branch</option>
+                  <option>CSE</option>
+                  <option>ECE</option>
+                  <option>EEE</option>
+                  <option>Mechanical</option>
+                  <option>Civil</option>
+                </select>
+              </label>
+
+            </div>
+
+            <div class="form-row">
+
+              <label>
+                Semester
+                <select required name="semester">
+                  <option value="">Select semester</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                </select>
+              </label>
+
+              <label>
+                Academic year
+                <input name="year" placeholder="e.g. 2025-26">
+              </label>
+
+            </div>
+
+            <label>
+              Subject name
+              <input required name="subject" placeholder="Enter subject name">
+            </label>
+
+            <label>
+              Short description
+              <textarea name="description" rows="3" placeholder="What does this resource contain?"></textarea>
+            </label>
+
+            <label class="upload-zone">
+              <input type="file" name="file" id="fileInput" accept=".pdf,application/pdf">
+              <span class="upload-symbol">↑</span>
+              <b id="fileLabel">Choose a PDF file</b>
+              <small>PDF only · Maximum file size 5 MB</small>
+            </label>
+
+            <label class="checkline">
+              <input required type="checkbox">
+              I have permission to share this material and it contains no private information.
+            </label>
+
+            <button class="btn primary full" type="submit">
+              Submit for review <span>→</span>
+            </button>
+
+            <div id="formMessage" class="form-message"></div>
+
+          </form>
+
+          <aside class="guidelines">
+
+            <div class="guideline-icon">✦</div>
+
+            <h3>Make your contribution useful</h3>
+
+            <ul>
+              <li>Use a clear, descriptive title.</li>
+              <li>Select the correct branch and semester.</li>
+              <li>Upload readable, complete PDFs.</li>
+              <li>Do not upload copyrighted or restricted content without permission.</li>
+            </ul>
+
+            <div class="guideline-note">
+              Every submission is reviewed by an authorised administrator
+              before appearing in the academic library.
+            </div>
+
+          </aside>
+
+        </div>
+
+      </section>
+
+      <!-- ADMIN PAGE -->
+
+      <section class="page hidden" id="adminView">
+
+        <div class="page-title">
+
+          <div>
+            <div class="eyebrow dark">CONTENT MODERATION</div>
+            <h1>Review submissions</h1>
+            <p>
+              Review and manage academic resources submitted by students.
+            </p>
+          </div>
+
+
+        </div>
+
+
+
+        <div id="adminList" class="admin-list"></div>
+
+        <div class="empty hidden" id="adminEmpty">
+          <b>No pending submissions</b>
+          <p>New contributions will appear here.</p>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- RESOURCE DETAILS MODAL -->
+
+  <div class="modal-backdrop hidden" id="modal">
+
+    <div class="modal">
+
+
+      <button class="modal-close" id="modalClose">×</button>
+
+      <div id="modalContent"></div>
+
+    </div>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+
+  <div class="toast" id="toast"></div>
+
+  <!-- EXISTING DASHBOARD JAVASCRIPT -->
+
+  <script src="app.js"></script>
+
+  <!-- COGNITO AUTHENTICATION INTERFACE -->
+
+  <script type="module" src="auth-ui.js"></script>
+
+</body>
+
+</html>

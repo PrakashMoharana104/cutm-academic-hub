@@ -1,0 +1,34 @@
+# Backup files
+*.backup
+*.bak
+*~
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*secret*
+*credentials*
+resource-key.json
+AWS-CONFIG-NOTE.txt
+
+# AWS configuration files
+aws-exports.js
+
+# Deployment packages
+*.zip
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+cognito-user-pool.json
