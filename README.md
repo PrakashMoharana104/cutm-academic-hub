@@ -228,13 +228,11 @@ The frontend also performs administrator moderation and PDF download operations.
 | `admin-review.png` | Administrator pending-submissions view |
 | `resource-details.png` | Resource details/download view |
 
-```markdown
 ![Dashboard](docs/screenshots/dashboard.png)
 ![Explore resources](docs/screenshots/explore-resources.png)
 ![Contribute resources](docs/screenshots/contribute-resource.png)
 ![Admin review](docs/screenshots/admin-review.png)
 ![Resource details](docs/screenshots/resource-details.png)
-```
 
 ## Current limitations and next steps
 
